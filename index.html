@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17120d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Huaca">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<title>Huaca: relic duels</title>
+<meta name="claude:search" content="Huaca is a one-on-one collectible card battle game built from 886 pre-Columbian museum objects. Pick an Andes, Mesoamerica, West Mexico or Isthmus faction, build a deck and duel a computer opponent by playing relics and rites, dragging to attack. Each card shows the real object with culture traditions and keywords; a strategy card game in the style of digital deck battlers.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ============ MENU ============ -->
+  <section id="menu" class="screen active">
+    <header class="title">
+      <h1>HUACA</h1>
+      <p class="subtitle">Relic duels with 886 objects from the Precolumbian Museum's CC0 collection</p>
+    </header>
+    <div class="tut-cta" id="tut-cta">
+      <span>New to Huaca? Learn the game in a short guided match.</span>
+      <button class="btn primary" data-act="tutorial">Play the tutorial</button>
+    </div>
+    <div class="menu-opts">
+      <div class="lvl"><span>Opponent</span><div id="level-seg" class="seg"></div></div>
+      <div id="record-total" class="record-total"></div>
+    </div>
+    <div id="faction-grid" class="faction-grid"></div>
+    <details class="rules">
+      <summary>How to play</summary>
+      <ul>
+        <li>Each hero starts with <b>30 health</b>. Bring the other hero to 0 to win.</li>
+        <li>You gain one <b>cacao</b> (mana) each turn, up to 10. Cards cost cacao to play.</li>
+        <li><b>Relics</b> stay on your altar and can attack from your next turn. <b>Rites</b> take effect once.</li>
+        <li>Drag a card onto the table to play it: drop relics where you want them on your altar, and drop targeted rites on their target (or just click a card). To attack, drag one of your relics onto an enemy (or click it, then the enemy). Right-click any card for its museum record (on a phone: press and hold; tap a card in your hand to read it, tap again to play).</li>
+        <li>Your hero has a <b>power</b> that costs 2 cacao, usable once per turn.</li>
+        <li><b>Attack</b> — <b>Swift</b>: can attack the turn it is played. <b>Flight</b> (birds, bats): can attack past Guardians.
+            <b>Pierce</b> (warriors, weapons): damage beyond what a relic can take hits the enemy hero.
+            <b>Venom</b> (serpents, spiders): destroys any relic it damages. <b>Drain</b> (bats, blood): damage it deals heals your hero.</li>
+        <li><b>Defense</b> — <b>Guardian</b> (masks, temples): enemies must attack it first. <b>Sturdy</b> (stone, jade): takes 1 less damage.
+            <b>Shell</b> (spondylus, turtles): ignores the first damage it takes. <b>Ancient</b>: over 2,000 years old, +1 health.</li>
+        <li><b>Offering</b>: happens when played. <b>Last Rite</b>: happens when destroyed. <b>Tide</b>: grows at the end of your turn.
+            <b>Devotion</b>: a rite also gives a relic of its own culture +1/+1.</li>
+        <li>Every relic carries its culture's <b>tradition</b> (✶): Moche ritual combat, Nazca lines, Inca mit'a labor,
+            the Teotihuacan storm god, the Veracruz ballgame, Colima shaft tombs… See "Cultures &amp; traditions" below.</li>
+        <li>Cards come from the museum's records: faction from culture, rarity from what was published
+            (3D model = legendary), keywords from the object itself.</li>
+      </ul>
+    </details>
+    <details class="rules">
+      <summary>Cultures &amp; traditions</summary>
+      <div id="trad-list" class="trad-list"></div>
+    </details>
+  </section>
+
+  <!-- ============ DECK BUILDER ============ -->
+  <section id="deck" class="screen">
+    <div class="deck-top">
+      <button class="btn ghost" data-act="menu">← Back</button>
+      <h2 id="deck-title"></h2>
+      <div class="filters">
+        <input id="f-search" type="search" placeholder="Search name, culture, type…">
+        <div id="f-cost" class="seg"></div>
+        <div id="f-kind" class="seg"></div>
+      </div>
+    </div>
+    <div class="deck-body">
+      <div id="pool" class="pool"></div>
+      <aside class="decklist">
+        <div class="deck-count"><span id="deck-count">0</span>/30</div>
+        <div id="deck-curve" class="curve"></div>
+        <ol id="deck-rows"></ol>
+        <div class="deck-buttons">
+          <button class="btn" data-act="autofill">Auto-fill</button>
+          <button class="btn ghost" data-act="clear">Clear</button>
+          <button class="btn primary" data-act="save-play">Save &amp; play</button>
+        </div>
+        <p id="deck-msg" class="msg"></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="game" class="screen">
+    <div class="table">
+      <div class="side enemy">
+        <button class="phone-leave" data-act="concede" title="Leave game">✕</button>
+        <button class="phone-sound" data-act="sound" title="Sound on/off">🔊</button>
+        <div class="hand-backs" id="enemy-hand"></div>
+        <div class="hero-row">
+          <div class="hero" id="hero-1" data-ref="h1"></div>
+          <div class="hero-meta" id="meta-1"></div>
+        </div>
+      </div>
+      <div class="board" id="board-1"></div>
+      <div class="altar-line"><div id="ticker" class="ticker"></div></div>
+      <div class="board" id="board-0"></div>
+      <div class="side me">
+        <div class="hero-row">
+          <div class="hero" id="hero-0" data-ref="h0"></div>
+          <button class="power" id="power-0"></button>
+          <div class="hero-meta" id="meta-0"></div>
+          <button class="btn primary end-turn" id="end-turn">End turn</button>
+        </div>
+        <div class="hand" id="hand-0"></div>
+      </div>
+      <div id="preview" class="preview"></div>
+    </div>
+    <aside class="game-side">
+      <button class="btn ghost sound-btn" data-act="sound" title="Sound on/off">🔊 Sound</button>
+      <ol id="log" class="log"></ol>
+      <button class="btn ghost" data-act="concede">Leave game</button>
+    </aside>
+    <div id="banner" class="banner"></div>
+    <div id="peek" class="peek"></div>
+  </section>
+
+  <!-- ============ OVERLAYS ============ -->
+  <div id="gameover" class="overlay"><div class="dialog">
+    <h2 id="go-title"></h2><p id="go-text"></p><p id="go-record" class="go-record"></p>
+    <button class="btn primary" data-act="rematch">Rematch</button>
+    <button class="btn ghost" data-act="menu">Menu</button>
+  </div></div>
+
+  <div id="mulligan" class="overlay"><div class="dialog">
+    <h2>Opening hand</h2>
+    <p id="mull-text">Click any cards you want to replace, then confirm.</p>
+    <div id="mull-hand" class="mull-hand"></div>
+    <button class="btn primary" data-act="mull-ok">Confirm</button>
+  </div></div>
+
+  <div id="info" class="overlay"><div class="dialog info-dialog">
+    <button class="close" data-act="close-info">×</button>
+    <div id="info-body"></div>
+  </div></div>
+
+  <div id="rotate" class="rotate">Turn your phone upright to play.</div>
+
+  <script src="cards.js"></script>
+  <script src="engine.js"></script>
+  <script src="sfx.js"></script>
+  <script src="tutorial.js"></script>
+  <script>window.HUACA_PACK_SIZE = 60; window.HUACA_HERO_ART = ["img/140.jpg", "img/764.jpg", "img/847.jpg", "img/863.jpg"];</script>
+  <script src="packs.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
