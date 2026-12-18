@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huaca: Guardians of Chavín</title>
+<link rel="stylesheet" href="style.css?v=2">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="cross"><i></i><i></i><i></i><i></i></div>
+  <div id="hitmark"></div>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+  <div id="round"><canvas id="quipu" width="260" height="120"></canvas><div id="roundNum">1</div></div>
+  <div id="points"><span class="shell"></span><b id="pts">500</b><div id="ptsFloat"></div></div>
+  <div id="weapon"><div id="wname">Huaraca</div><div id="ammo"><b id="mag">6</b> / <span id="res">48</span></div><div id="slots"></div></div>
+  <div id="powers"></div>
+  <div id="perks"></div>
+  <div id="grab"></div>
+  <div id="prompt"></div>
+  <div id="label"></div>
+  <div id="banner"></div>
+  <div id="quest"></div>
+  <div id="bossbar" class="hidden"><div class="name">THE FANGED ONE</div><div class="bar"><i></i></div></div>
+</div>
+
+<div id="title" class="screen">
+  <div class="logo">HUACA <span>GUARDIANS OF CHAVÍN</span></div>
+  <p class="tag">Chavín de Huántar, 900 BCE. You came down into the galleries to take the offerings.<br>The offerings are waking up.<br><span style="color:#e9c27a">To get out: light the plaza's three fire bowls with the guardians' souls, then call the Fanged One and break it.</span></p>
+  <button id="btnPlay" class="big">ENTER THE GALLERIES</button>
+  <div class="controls keys">
+    <div><kbd>W A S D</kbd><span>move · <b>Shift</b> run · <b>Space</b> jump</span></div>
+    <div><kbd>Mouse</kbd><span>look · <b>left click</b> fire · <b>right click</b> aim</span></div>
+    <div><kbd>R</kbd><span>reload</span></div>
+    <div><kbd>E</kbd><span>buy · open doors · hold to rebuild sealed doorways</span></div>
+    <div><kbd>V</kbd><span>macana (obsidian club) swing</span></div>
+    <div><kbd>1 2</kbd><span>switch weapon (or mouse wheel)</span></div>
+  </div>
+  <p id="best" class="fine"></p>
+  <p class="fine">Kill guardians for <b>Spondylus shells</b>, the sacred currency of the Andes. Spend them on doors, weapons and the Offering House.</p>
+  <p class="fine">Every guardian and offering is a real 3D scan or photo from The Precolumbian Museum's open-access collection (CC0). The map follows Chavín de Huántar in the Peruvian Andes.</p>
+</div>
+
+<div id="pause" class="screen hidden dim">
+  <h2>PAUSED</h2>
+  <button id="btnResume" class="big">RESUME</button>
+  <div class="row"><button id="btnRestart">RESTART</button><button id="btnMute">SOUND: ON</button></div>
+  <div class="row"><label>Mouse sensitivity <input id="sens" type="range" min="0.3" max="2.5" step="0.05" value="1"></label></div>
+  <div class="row"><label>Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="0.8"></label><button id="btnQuality">GRAPHICS: HIGH</button></div>
+  <p id="pauseQuest" class="fine"></p>
+  <div id="credits" class="fine"></div>
+</div>
+
+<div id="over" class="screen hidden dim">
+  <h2>THE HUACA KEEPS YOU</h2>
+  <p id="overSub"></p>
+  <table id="overStats"></table>
+  <button id="btnAgain" class="big">TRY AGAIN</button>
+</div>
+
+<div id="win" class="screen hidden dim">
+  <h2>THE HUACA RELEASES YOU</h2>
+  <p class="tag">The Fanged One is broken and the fire bowls burn. The way up out of the galleries is open.</p>
+  <table id="winStats" class="stats"></table>
+  <div class="row"><button id="btnLeave" class="big">CLIMB OUT</button><button id="btnStay">KEEP FIGHTING</button></div>
+  <p class="fine">Stay, and the rounds go on for as long as you last.</p>
+</div>
+
+<div id="loading" class="screen"><div class="logo small">HUACA <span>GUARDIANS OF CHAVÍN</span></div><p id="loadText">Lighting the torches…</p></div>
+
+<script type="module" src="game.js?v=15"></script>
+</body>
+</html>
